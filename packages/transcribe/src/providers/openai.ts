@@ -15,12 +15,13 @@ import { joinUrl, ProviderError, requestJson } from "./http.js";
 import { languageCode, maxSecForBytes, runInPieces, wholePieceSegment, type AudioInput, type EngineOutput } from "./common.js";
 
 /**
- * OpenAI's GPT-4o transcription models, dated snapshots and the diarize
- * variant included (`gpt-4o-mini-transcribe-2025-12-15`,
- * `gpt-4o-transcribe-diarize`), also behind a `vendor/` prefix.
+ * OpenAI's `gpt-transcribe` and GPT-4o transcription models (which use
+ * `response_format=json`), dated snapshots and the diarize variant included
+ * (`gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe-diarize`), also
+ * behind a `vendor/` prefix.
  */
 export function isTextOnlyModel(model: string): boolean {
-  return /(?:^|\/)gpt-4o(?:-mini)?-transcribe(?:-|$)/i.test(model.trim());
+  return /(?:^|\/)gpt(?:-4o(?:-mini)?)?-transcribe(?:-|$)/i.test(model.trim());
 }
 
 /** OpenAI rejects uploads over 25 MB; stay under it with room for the form. */

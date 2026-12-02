@@ -190,8 +190,11 @@ describe("openai-compatible", () => {
     expect([...stages]).toEqual(["extract", "transcribe"]);
   });
 
-  describe("GPT-4o transcribe models (json only, no timestamps)", () => {
+  describe("GPT transcription models (json only, no timestamps)", () => {
     it.each([
+      ["gpt-transcribe", true],
+      ["openai/gpt-transcribe", true],
+      ["gpt-transcribe-2026-01-01", true],
       ["gpt-4o-transcribe", true],
       ["gpt-4o-mini-transcribe", true],
       ["gpt-4o-mini-transcribe-2025-12-15", true],
@@ -203,11 +206,14 @@ describe("openai-compatible", () => {
       ["gpt-4o", false],
       ["gpt-4o-transcriber", false],
       ["my-gpt-4o-transcribe", false],
+      ["my-gpt-transcribe", false],
+      ["gpt-transcribe2", false],
     ])("treats %s as text only: %s", (model, textOnly) => {
       expect(isTextOnlyModel(model)).toBe(textOnly);
     });
 
     it.each([
+      ["gpt-transcribe", "json", []],
       ["gpt-4o-transcribe", "json", []],
       ["gpt-4o-mini-transcribe", "json", []],
       ["whisper-1", "verbose_json", ["segment"]],
